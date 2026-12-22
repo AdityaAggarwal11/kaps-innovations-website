@@ -1,0 +1,210 @@
+---
+import { practices } from '../data/site';
+---
+
+<section id="practices" class="scroll-mt-24 bg-alabaster py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="max-w-3xl">
+      <p class="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.18em] text-cobalt">
+        <span class="h-[2px] w-6 bg-cobalt" aria-hidden="true"></span>
+        Core Practices
+      </p>
+      <h2
+        class="mt-3 font-display text-[1.85rem] font-extrabold leading-[1.16] tracking-[-0.025em] text-navy sm:text-[2.25rem] lg:text-[2.45rem]"
+      >
+        Three Specialized Divisions. One Accountable Partner.
+      </h2>
+      <p class="mt-3.5 text-[15.5px] leading-[1.68] text-slate-muted sm:text-[16px]">
+        Select a practice area to review our core deliverables, technology stack, and engagement
+        focus without unnecessary clutter.
+      </p>
+    </div>
+
+    <!-- Accessible 3-Tab Switcher -->
+    <div
+      role="tablist"
+      aria-label="KAPS Innovations core practice divisions"
+      class="mt-9 grid grid-cols-1 gap-2.5 sm:grid-cols-3"
+    >
+      {
+        practices.map((practice, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${practice.id}`}
+            aria-controls={`panel-${practice.id}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            tabindex={idx === 0 ? '0' : '-1'}
+            data-practice-tab
+            class="group flex min-h-[54px] w-full cursor-pointer items-center gap-3 rounded-xl border border-border-cool bg-white px-4 py-3 text-left font-display text-sm font-semibold text-slate-deep transition-all hover:border-slate-300 hover:text-navy aria-selected:border-navy aria-selected:bg-navy aria-selected:text-white aria-selected:shadow-card sm:px-5"
+          >
+            <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-alabaster text-[11px] font-bold tracking-wider text-cobalt transition-colors group-aria-selected:bg-cobalt group-aria-selected:text-white">
+              {practice.index}
+            </span>
+            <span class="leading-tight">{practice.tabLabel}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Practice Tab Panels -->
+    <div class="mt-5">
+      {
+        practices.map((practice, idx) => (
+          <div
+            role="tabpanel"
+            id={`panel-${practice.id}`}
+            aria-labelledby={`tab-${practice.id}`}
+            hidden={idx !== 0}
+            data-practice-panel
+            class="rounded-2xl border border-border-cool bg-white p-6 shadow-card sm:p-8 lg:p-10"
+          >
+            <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+              <!-- Left: Practice Overview & Deliverables -->
+              <div class="lg:col-span-7">
+                <div class="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-cobalt">
+                  <span>Division {practice.index}</span>
+                </div>
+                <h3 class="mt-2 font-display text-2xl font-bold tracking-[-0.02em] text-navy sm:text-[1.7rem]">
+                  {practice.title}
+                </h3>
+                <p class="mt-3 max-w-[60ch] text-[15.5px] leading-[1.68] text-slate-muted">
+                  {practice.summary}
+                </p>
+
+                <div class="mt-7">
+                  <p class="font-display text-xs font-bold uppercase tracking-[0.14em] text-slate-deep">
+                    Key Deliverables
+                  </p>
+                  <ul class="mt-4 space-y-3.5">
+                    {practice.deliverables.map((item) => (
+                      <li class="flex items-start gap-3">
+                        <span
+                          class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cobalt-soft text-cobalt"
+                          aria-hidden="true"
+                        >
+                          <svg
+                            class="h-3.5 w-3.5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="m5 12 5 5L20 7" />
+                          </svg>
+                        </span>
+                        <span class="text-[15px] leading-[1.55] text-slate-deep">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Right: Experience Highlight, Tech Badges & CTA -->
+              <div class="flex flex-col justify-between rounded-xl border border-border-cool bg-alabaster p-5 sm:p-6 lg:col-span-5">
+                <div>
+                  <div class="border-b border-border-cool pb-4">
+                    <p class="font-display text-xs font-bold uppercase tracking-[0.14em] text-slate-muted">
+                      Leadership Depth
+                    </p>
+                    <p class="mt-1.5 font-display text-2xl font-extrabold tracking-[-0.02em] text-navy">
+                      {practice.experienceHighlight}
+                    </p>
+                    <p class="mt-0.5 text-sm font-medium text-slate-muted">
+                      {practice.experienceContext}
+                    </p>
+                  </div>
+
+                  <div class="mt-5">
+                    <p class="font-display text-xs font-bold uppercase tracking-[0.14em] text-slate-deep">
+                      Technologies &amp; Focus Areas
+                    </p>
+                    <ul class="mt-3 flex flex-wrap gap-2">
+                      {practice.tools.map((tool) => (
+                        <li class="inline-flex items-center rounded-md border border-border-cool bg-white px-2.5 py-1 text-xs font-semibold text-slate-deep">
+                          {tool}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <a
+                  href={practice.ctaHref}
+                  class="mt-7 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-navy px-5 text-sm font-semibold text-white transition-colors hover:bg-navy-hover"
+                >
+                  <span>{practice.ctaLabel}</span>
+                  <svg
+                    class="h-4 w-4 shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-practice-tab]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-practice-panel]'));
+
+  function activateTab(targetIndex: number, moveFocus = false) {
+    const safeIndex = (targetIndex + tabs.length) % tabs.length;
+
+    tabs.forEach((tab, idx) => {
+      const isSelected = idx === safeIndex;
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+      if (isSelected && moveFocus) {
+        tab.focus();
+      }
+    });
+
+    panels.forEach((panel, idx) => {
+      const isSelected = idx === safeIndex;
+      panel.hidden = !isSelected;
+      if (isSelected) {
+        panel.classList.remove('practice-panel-enter');
+        // Force reflow so the panel fade/slide replays cleanly on every switch
+        void panel.offsetWidth;
+        panel.classList.add('practice-panel-enter');
+      }
+    });
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activateTab(idx, false));
+
+    tab.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        activateTab(idx + 1, true);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        activateTab(idx - 1, true);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        activateTab(0, true);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        activateTab(tabs.length - 1, true);
+      }
+    });
+  });
+</script>

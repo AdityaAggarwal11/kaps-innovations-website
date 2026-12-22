@@ -1,0 +1,144 @@
+---
+import { navLinks, siteConfig } from '../data/site';
+---
+
+<header
+  class="sticky top-0 z-50 w-full border-b border-border-cool bg-white/95 backdrop-blur transition-colors"
+>
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2 sm:px-6 lg:px-8">
+    <!-- Brand Lockup -->
+    <a
+      href="#top"
+      class="flex min-h-[44px] items-center rounded-lg focus-visible:outline-2"
+      aria-label={`${siteConfig.name} — Home`}
+    >
+      <img
+        src="/images/kaps-logo.jpeg"
+        alt="KAPS Innovations"
+        class="h-10 md:h-11 w-auto object-contain"
+      />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Primary navigation" class="hidden items-center gap-1 lg:flex">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="inline-flex min-h-[44px] items-center rounded-lg px-3.5 text-sm font-medium text-slate-deep transition-colors hover:bg-alabaster hover:text-cobalt"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- Desktop CTA -->
+    <div class="hidden lg:flex lg:items-center">
+      <a
+        href="#contact"
+        class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-navy px-5 text-sm font-semibold text-white transition-colors hover:bg-navy-hover"
+      >
+        Book a Consultation
+      </a>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border-cool bg-white text-navy transition-colors hover:bg-alabaster lg:hidden"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+    >
+      <svg
+        id="menu-icon-open"
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M4 7h16" />
+        <path d="M4 12h16" />
+        <path d="M4 17h16" />
+      </svg>
+      <svg
+        id="menu-icon-close"
+        class="hidden h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M6 6l12 12" />
+        <path d="M18 6l-12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="hidden border-b border-border-cool bg-white px-5 pb-5 pt-3 shadow-card lg:hidden"
+  >
+    <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            data-mobile-nav-link
+            class="inline-flex min-h-[46px] items-center rounded-lg px-3 text-[15px] font-medium text-slate-deep transition-colors hover:bg-alabaster hover:text-cobalt"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href="#contact"
+        data-mobile-nav-link
+        class="mt-2 inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-navy px-5 text-sm font-semibold text-white transition-colors hover:bg-navy-hover"
+      >
+        Book a Consultation
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const openIcon = document.getElementById('menu-icon-open');
+  const closeIcon = document.getElementById('menu-icon-close');
+  const mobileLinks = document.querySelectorAll<HTMLAnchorElement>('[data-mobile-nav-link]');
+
+  function setMenuOpen(open: boolean) {
+    if (!toggleBtn || !drawer || !openIcon || !closeIcon) return;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    drawer.classList.toggle('hidden', !open);
+    openIcon.classList.toggle('hidden', open);
+    closeIcon.classList.toggle('hidden', !open);
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isExpanded);
+  });
+
+  mobileLinks.forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggleBtn?.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      toggleBtn.focus();
+    }
+  });
+</script>

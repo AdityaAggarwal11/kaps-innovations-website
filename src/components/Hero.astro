@@ -1,0 +1,137 @@
+---
+import { heroData } from '../data/site';
+---
+
+<section
+  id="top"
+  class="relative overflow-hidden bg-alabaster pt-8 pb-10 sm:pt-10 sm:pb-12 lg:pt-12 lg:pb-14"
+>
+  <!-- Subtle architectural drafting grid -->
+  <div class="hero-grid-pattern pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 items-center gap-9 lg:grid-cols-12 lg:gap-12">
+      <!-- Left Column: Executive Copy & CTAs -->
+      <div class="lg:col-span-7">
+        <div
+          class="inline-flex min-h-[34px] items-center gap-2.5 rounded-full border border-border-cool bg-white px-3.5 py-1.5 shadow-[0_2px_8px_-4px_rgba(11,19,43,0.12)]"
+        >
+          <span class="h-2 w-2 shrink-0 rounded-full bg-cobalt" aria-hidden="true"></span>
+          <span class="text-xs font-semibold tracking-wide text-slate-deep sm:text-[13px]">
+            {heroData.eyebrow}
+          </span>
+        </div>
+
+        <h1
+          class="mt-5 font-display text-[2rem] font-extrabold leading-[1.12] tracking-[-0.025em] text-navy sm:text-[2.65rem] lg:text-[2.95rem] xl:text-[3.15rem]"
+        >
+          {heroData.headline}
+        </h1>
+
+        <p
+          class="mt-5 max-w-[56ch] text-[15.5px] leading-[1.68] text-slate-muted sm:text-[16.5px]"
+        >
+          {heroData.subheadline}
+        </p>
+
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-3.5">
+          <a
+            href={heroData.primaryCta.href}
+            class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-navy px-6 text-sm font-semibold text-white transition-colors hover:bg-navy-hover"
+          >
+            <span>{heroData.primaryCta.label}</span>
+            <svg
+              class="h-4 w-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
+          </a>
+
+          <a
+            href={heroData.secondaryCta.href}
+            class="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-border-cool bg-white px-6 text-sm font-semibold text-slate-deep transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-navy"
+          >
+            {heroData.secondaryCta.label}
+          </a>
+        </div>
+
+        <!-- Subtle trust cues -->
+        <div
+          class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border-cool/80 pt-5 text-xs font-medium text-slate-muted sm:text-[13px]"
+        >
+          <span class="inline-flex items-center gap-2">
+            <svg
+              class="h-4 w-4 text-cobalt"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            Direct Senior Accountability
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <svg
+              class="h-4 w-4 text-cobalt"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            Gurugram · Delhi NCR · Pan-India
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Column: Architectural Visual + Credential Overlay -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-2xl border border-border-cool bg-white p-2 shadow-hero">
+          <div class="overflow-hidden rounded-xl bg-navy">
+            <img
+              src={heroData.image.src}
+              alt={heroData.image.alt}
+              width={heroData.image.width}
+              height={heroData.image.height}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="aspect-[4/3] w-full object-cover object-center"
+            />
+          </div>
+
+          <!-- Crisp Midnight Navy Credential Overlay -->
+          <div
+            class="mt-2 rounded-xl border border-white/10 bg-navy px-5 py-4 text-white shadow-overlay sm:absolute sm:bottom-5 sm:left-5 sm:mt-0 sm:max-w-[290px] sm:bg-navy/95 sm:backdrop-blur-sm"
+          >
+            <div class="mb-2.5 h-[3px] w-10 rounded-full bg-cobalt" aria-hidden="true"></div>
+            <p class="font-display text-sm font-bold tracking-wide text-white">
+              {heroData.credentialOverlay.title}
+            </p>
+            <p class="mt-0.5 text-xs font-medium text-slate-300">
+              {heroData.credentialOverlay.subtitle}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

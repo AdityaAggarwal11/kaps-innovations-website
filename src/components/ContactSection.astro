@@ -1,0 +1,396 @@
+---
+import { contactSectionData, getWhatsAppUrl, siteConfig } from '../data/site';
+
+const whatsappHref = getWhatsAppUrl();
+---
+
+<section id="contact" class="scroll-mt-24 bg-alabaster py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+      <!-- Left Column: Direct Details & Ideal For -->
+      <div class="lg:col-span-5">
+        <p class="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.18em] text-cobalt">
+          <span class="h-[2px] w-6 bg-cobalt" aria-hidden="true"></span>
+          {contactSectionData.eyebrow}
+        </p>
+        <h2
+          class="mt-3 font-display text-[1.85rem] font-extrabold leading-[1.16] tracking-[-0.025em] text-navy sm:text-[2.25rem]"
+        >
+          {contactSectionData.heading}
+        </h2>
+        <p class="mt-3.5 text-[15.5px] leading-[1.68] text-slate-muted">
+          {contactSectionData.subheading}
+        </p>
+
+        <!-- Direct Office & Contact Info -->
+        <dl class="mt-7 space-y-4 rounded-2xl border border-border-cool bg-white p-5 shadow-card sm:p-6">
+          <div class="flex items-start gap-3.5">
+            <span
+              class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-alabaster text-cobalt"
+              aria-hidden="true"
+            >
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <div>
+              <dt class="font-display text-xs font-bold uppercase tracking-[0.12em] text-slate-muted">
+                Office Presence
+              </dt>
+              <dd class="mt-0.5 text-sm font-semibold text-navy">{siteConfig.location}</dd>
+              <dd class="mt-0.5 text-xs text-slate-muted">{siteConfig.contact.hours}</dd>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 border-t border-border-cool pt-4">
+            <span
+              class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-alabaster text-cobalt"
+              aria-hidden="true"
+            >
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </span>
+            <div>
+              <dt class="font-display text-xs font-bold uppercase tracking-[0.12em] text-slate-muted">
+                Direct Email
+              </dt>
+              <dd class="mt-0.5">
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  class="text-sm font-semibold text-navy transition-colors hover:text-cobalt"
+                >
+                  {siteConfig.contact.email}
+                </a>
+              </dd>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 border-t border-border-cool pt-4">
+            <span
+              class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-alabaster text-cobalt"
+              aria-hidden="true"
+            >
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+            </span>
+            <div>
+              <dt class="font-display text-xs font-bold uppercase tracking-[0.12em] text-slate-muted">
+                Typical Response Time
+              </dt>
+              <dd class="mt-0.5 text-sm font-semibold text-navy">
+                {contactSectionData.responseTime}
+              </dd>
+            </div>
+          </div>
+
+          <!-- Phone & WhatsApp Action Buttons -->
+          <div class="grid grid-cols-1 gap-2.5 border-t border-border-cool pt-4 sm:grid-cols-2">
+            <a
+              href={siteConfig.contact.phoneHref}
+              class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-border-cool bg-alabaster px-3.5 text-sm font-semibold text-navy transition-colors hover:border-slate-300 hover:bg-slate-100"
+            >
+              {siteConfig.contact.phoneDisplay}
+            </a>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-cobalt px-3.5 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover"
+            >
+              WhatsApp Us
+            </a>
+          </div>
+        </dl>
+
+        <!-- Ideal For List -->
+        <div class="mt-7">
+          <h3 class="font-display text-xs font-bold uppercase tracking-[0.16em] text-slate-deep">
+            {contactSectionData.idealForTitle}
+          </h3>
+          <ul class="mt-3.5 space-y-2.5">
+            {contactSectionData.idealFor.map((item) => (
+              <li class="flex items-start gap-2.5 text-[14.5px] leading-snug text-slate-deep">
+                <span
+                  class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cobalt-soft text-cobalt"
+                  aria-hidden="true"
+                >
+                  <svg
+                    class="h-3 w-3"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m5 12 5 5L20 7" />
+                  </svg>
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right Column: Consultation Request Form Card -->
+      <div class="lg:col-span-7">
+        <div class="rounded-2xl border border-border-cool border-t-4 border-t-navy bg-white p-6 shadow-card sm:p-8 lg:p-9">
+          <h3 class="font-display text-xl font-bold tracking-[-0.015em] text-navy sm:text-2xl">
+            {contactSectionData.formTitle}
+          </h3>
+          <p class="mt-1.5 text-sm text-slate-muted">
+            {contactSectionData.formSubtitle}
+          </p>
+
+          <form id="consultation-form" class="mt-6 space-y-5">
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label
+                  for="consult-name"
+                  class="block font-display text-xs font-bold uppercase tracking-[0.08em] text-slate-deep"
+                >
+                  Full Name <span class="text-cobalt">*</span>
+                </label>
+                <input
+                  id="consult-name"
+                  name="name"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder="Rajesh Mehta"
+                  class="mt-1.5 block min-h-[46px] w-full rounded-lg border border-border-cool bg-alabaster px-3.5 text-sm text-navy placeholder:text-slate-400 transition-colors focus:border-cobalt focus:bg-white focus:outline-none focus:ring-2 focus:ring-cobalt/15"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="consult-email"
+                  class="block font-display text-xs font-bold uppercase tracking-[0.08em] text-slate-deep"
+                >
+                  Work Email <span class="text-cobalt">*</span>
+                </label>
+                <input
+                  id="consult-email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="name@company.com"
+                  class="mt-1.5 block min-h-[46px] w-full rounded-lg border border-border-cool bg-alabaster px-3.5 text-sm text-navy placeholder:text-slate-400 transition-colors focus:border-cobalt focus:bg-white focus:outline-none focus:ring-2 focus:ring-cobalt/15"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label
+                  for="consult-phone"
+                  class="block font-display text-xs font-bold uppercase tracking-[0.08em] text-slate-deep"
+                >
+                  Phone / WhatsApp
+                </label>
+                <input
+                  id="consult-phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="+91 98XXX XXXXX"
+                  class="mt-1.5 block min-h-[46px] w-full rounded-lg border border-border-cool bg-alabaster px-3.5 text-sm text-navy placeholder:text-slate-400 transition-colors focus:border-cobalt focus:bg-white focus:outline-none focus:ring-2 focus:ring-cobalt/15"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="consult-practice"
+                  class="block font-display text-xs font-bold uppercase tracking-[0.08em] text-slate-deep"
+                >
+                  Practice Area <span class="text-cobalt">*</span>
+                </label>
+                <select
+                  id="consult-practice"
+                  name="practice"
+                  required
+                  class="mt-1.5 block min-h-[46px] w-full rounded-lg border border-border-cool bg-alabaster px-3.5 text-sm text-navy transition-colors focus:border-cobalt focus:bg-white focus:outline-none focus:ring-2 focus:ring-cobalt/15"
+                >
+                  {contactSectionData.practiceOptions.map((option) => (
+                    <option value={option}>{option}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="consult-brief"
+                class="block font-display text-xs font-bold uppercase tracking-[0.08em] text-slate-deep"
+              >
+                Project Brief <span class="text-cobalt">*</span>
+              </label>
+              <textarea
+                id="consult-brief"
+                name="brief"
+                rows="4"
+                required
+                placeholder="Tell us about your current setup, timeline, or goals..."
+                class="mt-1.5 block w-full resize-y rounded-lg border border-border-cool bg-alabaster px-3.5 py-3 text-sm leading-relaxed text-navy placeholder:text-slate-400 transition-colors focus:border-cobalt focus:bg-white focus:outline-none focus:ring-2 focus:ring-cobalt/15"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-navy px-6 text-sm font-semibold text-white transition-colors hover:bg-navy-hover"
+            >
+              <span>{contactSectionData.submitLabel}</span>
+              <svg
+                class="h-4 w-4 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </button>
+
+            <p class="text-center text-xs text-slate-muted">
+              {contactSectionData.formHelperNote}
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Client-side confirmation toast -->
+  <div
+    id="consultation-toast"
+    role="status"
+    aria-live="polite"
+    hidden
+    class="fixed right-4 bottom-4 left-4 z-[90] max-w-md rounded-xl border border-white/10 bg-navy p-4 text-white shadow-overlay sm:left-auto sm:right-6 sm:bottom-6"
+  >
+    <div class="flex items-start gap-3">
+      <span
+        class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cobalt text-white"
+        aria-hidden="true"
+      >
+        <svg
+          class="h-3.5 w-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m5 12 5 5L20 7" />
+        </svg>
+      </span>
+      <div class="min-w-0 flex-1">
+        <p class="font-display text-sm font-bold text-white">Inquiry Received</p>
+        <p id="consultation-toast-message" class="mt-0.5 text-xs leading-relaxed text-slate-300"></p>
+      </div>
+      <button
+        id="consultation-toast-close"
+        type="button"
+        aria-label="Dismiss notification"
+        class="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
+      >
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12" />
+          <path d="M18 6l-12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('consultation-form') as HTMLFormElement | null;
+  const toast = document.getElementById('consultation-toast');
+  const toastMessage = document.getElementById('consultation-toast-message');
+  const toastClose = document.getElementById('consultation-toast-close');
+
+  let dismissTimer: number | undefined;
+
+  function hideToast() {
+    if (!toast) return;
+    toast.hidden = true;
+    if (dismissTimer !== undefined) {
+      window.clearTimeout(dismissTimer);
+      dismissTimer = undefined;
+    }
+  }
+
+  function showToast(message: string) {
+    if (!toast || !toastMessage) return;
+    toastMessage.textContent = message;
+    toast.hidden = false;
+    toast.classList.remove('toast-enter');
+    void toast.offsetWidth;
+    toast.classList.add('toast-enter');
+
+    if (dismissTimer !== undefined) {
+      window.clearTimeout(dismissTimer);
+    }
+    dismissTimer = window.setTimeout(hideToast, 6000);
+  }
+
+  toastClose?.addEventListener('click', hideToast);
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const formData = new FormData(form);
+    const name = String(formData.get('name') ?? '').trim();
+    const practice = String(formData.get('practice') ?? 'your inquiry').trim();
+
+    showToast(
+      `Thank you${name ? `, ${name}` : ''}. Your consultation request for ${practice} has been captured—our team responds within 1 business day.`
+    );
+    form.reset();
+  });
+</script>

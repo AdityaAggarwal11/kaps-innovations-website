@@ -1,0 +1,92 @@
+---
+import { footerData, getWhatsAppUrl, siteConfig } from '../data/site';
+
+const whatsappHref = getWhatsAppUrl();
+---
+
+<footer class="border-t border-white/10 bg-navy text-white">
+  <div class="mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:px-8 lg:py-14">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+      <!-- Brand Column -->
+      <div class="md:col-span-5">
+        <a
+          href="#top"
+          class="inline-flex bg-white rounded-lg px-2.5 py-1"
+          aria-label={`${siteConfig.name} — Back to top`}
+        >
+          <img
+            src="/images/kaps-logo.jpeg"
+            alt="KAPS Innovations"
+            class="h-14 w-auto object-contain"
+          />
+        </a>
+
+        <p class="mt-4 max-w-[40ch] text-sm leading-relaxed text-slate-300">
+          {footerData.summary}
+        </p>
+      </div>
+
+      <!-- Navigation Column -->
+      <div class="md:col-span-3">
+        <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
+          Navigation
+        </p>
+        <ul class="mt-4 space-y-2.5">
+          {
+            footerData.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="inline-flex min-h-[32px] items-center text-sm text-slate-300 transition-colors hover:text-white"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div class="md:col-span-4">
+        <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
+          Gurugram Office
+        </p>
+        <div class="mt-4 space-y-2.5 text-sm text-slate-300">
+          <p class="font-medium text-white">{siteConfig.location}</p>
+          <p>{siteConfig.contact.hours}</p>
+          <p class="pt-1">
+            <a
+              href={`mailto:${siteConfig.contact.email}`}
+              class="transition-colors hover:text-white"
+            >
+              {siteConfig.contact.email}
+            </a>
+          </p>
+          <p>
+            <a
+              href={siteConfig.contact.phoneHref}
+              class="transition-colors hover:text-white"
+            >
+              {siteConfig.contact.phoneDisplay}
+            </a>
+            <span class="mx-2 text-slate-500">·</span>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-blue-300 transition-colors hover:text-blue-200"
+            >
+              WhatsApp ↗
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+      <p>{footerData.copyright}</p>
+      <p>{siteConfig.tagline}</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import { siteConfig } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = siteConfig.seo.title,
+  description = siteConfig.seo.description,
+} = Astro.props;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: siteConfig.name,
+  description: siteConfig.description,
+  slogan: siteConfig.tagline,
+  email: siteConfig.contact.email,
+  telephone: siteConfig.contact.phoneDisplay,
+  url: siteConfig.seo.siteUrl,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: siteConfig.city,
+    addressRegion: siteConfig.region,
+    addressCountry: siteConfig.countryCode,
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Gurugram' },
+    { '@type': 'AdministrativeArea', name: 'Delhi NCR' },
+    { '@type': 'Country', name: 'India' },
+  ],
+  serviceType: [
+    'Cloud Architecture, DevOps & Security',
+    'Quality Engineering & Web Solutions',
+    'Finance, Accounts & Business Advisory',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={siteConfig.seo.keywords} />
+    <meta name="author" content={siteConfig.name} />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Locality-focused SEO metadata (Gurugram, Haryana, India) -->
+    <meta name="geo.region" content="IN-HR" />
+    <meta name="geo.placename" content="Gurugram" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={siteConfig.seo.locale} />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/images/hero-corporate.webp" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="/images/hero-corporate.webp" />
+
+    <!-- Theme & Brand Icons -->
+    <meta name="theme-color" content="#0B132B" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Google Fonts: Plus Jakarta Sans (display/UI) + Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body class="bg-alabaster text-slate-deep font-sans antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-navy focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+    >
+      Skip to main content
+    </a>
+    <slot />
+  </body>
+</html>

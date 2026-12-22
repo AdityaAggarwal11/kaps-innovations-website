@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  /* Executive B2B Corporate Palette */
+  --color-alabaster: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-navy: #0B132B;
+  --color-navy-hover: #132046;
+  --color-slate-deep: #1E293B;
+  --color-cobalt: #1D4ED8;
+  --color-cobalt-hover: #1E40AF;
+  --color-cobalt-soft: #EFF6FF;
+  --color-border-cool: #E2E8F0;
+  --color-slate-muted: #475569;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Architectural Elevation */
+  --shadow-card: 0 10px 30px -18px rgba(11, 19, 43, 0.14);
+  --shadow-hero: 0 24px 60px -28px rgba(11, 19, 43, 0.28);
+  --shadow-overlay: 0 18px 40px -16px rgba(11, 19, 43, 0.42);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background-color: var(--color-alabaster);
+    color: var(--color-slate-deep);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-alabaster);
+    color: var(--color-slate-deep);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: var(--color-cobalt-soft);
+    color: var(--color-navy);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Restrained architectural drafting grid for hero backdrop */
+.hero-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(11, 19, 43, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 19, 43, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.15) 85%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.15) 85%, transparent);
+}
+
+/* Crisp tab panel transition */
+.practice-panel-enter {
+  animation: practicePanelFadeIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes practicePanelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Lightweight client-side confirmation toast reveal */
+.toast-enter {
+  animation: toastSlideUp 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
