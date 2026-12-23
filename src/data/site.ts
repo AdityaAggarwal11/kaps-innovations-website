@@ -23,18 +23,6 @@ export interface PracticeDivision {
   ctaHref: string;
 }
 
-export interface PortfolioProject {
-  name: string;
-  sector: string;
-  url: string;
-  /** True when URL is a placeholder awaiting live deployment swap. */
-  isPlaceholderUrl: boolean;
-  statusLabel: string;
-  summary: string;
-  highlights: string[];
-  ctaLabel: string;
-}
-
 export interface LeadershipPillar {
   index: string;
   role: string;
@@ -85,7 +73,6 @@ export const siteConfig = {
 export const navLinks: NavLink[] = [
   { label: 'Practices', href: '#practices' },
   { label: 'Capabilities', href: '#capabilities' },
-  { label: 'Work', href: '#work' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -233,40 +220,6 @@ export const practices: PracticeDivision[] = [
   },
 ];
 
-// Clients & Industry Engagements (#work section)
-export const portfolioProjects: PortfolioProject[] = [
-  {
-    name: 'Glued Tomatoes Gaming Studios',
-    sector: 'Gaming, 3D & Emerging Tech',
-    url: 'https://www.gluedtomatoes.com/',
-    isPlaceholderUrl: false,
-    statusLabel: 'Technology Partner',
-    summary:
-      'Gurugram-based multidisciplinary technology studio building 3D/game development pipelines, VR/AR, IoT hardware, and AI-driven web & mobile products.',
-    highlights: [
-      'Interactive 3D, VR/AR & Game Engineering',
-      'IoT, AI/ML & Application Ecosystems',
-      'Gurugram · Technology & Product Studio',
-    ],
-    ctaLabel: 'Visit Website',
-  },
-  {
-    name: 'Rita Pad Printing Systems Pvt Ltd',
-    sector: 'Industrial Manufacturing',
-    url: 'https://ritapad.in/',
-    isPlaceholderUrl: false,
-    statusLabel: 'Enterprise Client',
-    summary:
-      'Leading Gurugram-based manufacturer and exporter of industrial pad printing machines, laser marking systems, and precision consumables.',
-    highlights: [
-      'Industrial Pad Printing & Laser Marking Systems',
-      'Pan-India & International Installations',
-      'Gurugram · Manufacturing & Commercial Operations',
-    ],
-    ctaLabel: 'Visit Website',
-  },
-];
-
 // Verified leadership practices (#about section — no invented bios)
 export const leadershipPillars: LeadershipPillar[] = [
   {
@@ -347,7 +300,6 @@ export const footerData = {
   links: [
     { label: 'Core Practices', href: '#practices' },
     { label: 'Capabilities', href: '#capabilities' },
-    { label: 'Selected Work', href: '#work' },
     { label: 'Leadership', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ],
